@@ -308,6 +308,13 @@ func (s *GatewayService) Forward(ctx context.Context, c *gin.Context, account *A
 		}
 	}
 
+	// 自动为无缓存断点的 Anthropic API Key 请求注入稳定 5m 断点（客户端已自行管理则跳过）
+	if next := injectAnthropicAPIKeyCacheBreakpointsIfNeeded(account, body); !bytes.Equal(next, body) {
+		if err := replaceBody(next); err != nil {
+			return nil, err
+		}
+	}
+
 	// 强制执行 cache_control 块数量限制（最多 4 个）
 	if err := replaceBody(enforceCacheControlLimit(body)); err != nil {
 		return nil, err
