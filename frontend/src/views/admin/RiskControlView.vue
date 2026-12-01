@@ -1222,6 +1222,9 @@ const riskThresholdDefaults: Record<string, number> = {
   'sexual/minors': 65,
   violence: 95,
   'violence/graphic': 95,
+  'policy/cot_extraction': 75,
+  'policy/system_prompt_leak': 75,
+  'policy/model_distillation': 80,
 }
 const riskThresholdCategories = Object.keys(riskThresholdDefaults)
 

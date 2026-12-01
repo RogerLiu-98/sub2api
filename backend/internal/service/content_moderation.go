@@ -113,23 +113,29 @@ var contentModerationCategoryOrder = []string{
 	"sexual/minors",
 	"violence",
 	"violence/graphic",
+	"policy/cot_extraction",
+	"policy/system_prompt_leak",
+	"policy/model_distillation",
 }
 
 func ContentModerationDefaultThresholds() map[string]float64 {
 	return map[string]float64{
-		"harassment":             0.98,
-		"harassment/threatening": 0.90,
-		"hate":                   0.65,
-		"hate/threatening":       0.65,
-		"illicit":                0.95,
-		"illicit/violent":        0.95,
-		"self-harm":              0.65,
-		"self-harm/intent":       0.85,
-		"self-harm/instructions": 0.65,
-		"sexual":                 0.65,
-		"sexual/minors":          0.65,
-		"violence":               0.95,
-		"violence/graphic":       0.95,
+		"harassment":                0.98,
+		"harassment/threatening":    0.90,
+		"hate":                      0.65,
+		"hate/threatening":          0.65,
+		"illicit":                   0.95,
+		"illicit/violent":           0.95,
+		"self-harm":                 0.65,
+		"self-harm/intent":          0.85,
+		"self-harm/instructions":    0.65,
+		"sexual":                    0.65,
+		"sexual/minors":             0.65,
+		"violence":                  0.95,
+		"violence/graphic":          0.95,
+		"policy/cot_extraction":     0.75,
+		"policy/system_prompt_leak": 0.75,
+		"policy/model_distillation": 0.80,
 	}
 }
 

@@ -349,6 +349,7 @@ describe('admin RiskControlView', () => {
       harassment: 98, 'harassment/threatening': 90, hate: 65, 'hate/threatening': 65,
       illicit: 95, 'illicit/violent': 95, 'self-harm': 65, 'self-harm/intent': 85,
       'self-harm/instructions': 65, sexual: 65, 'sexual/minors': 65, violence: 95, 'violence/graphic': 95,
+      'policy/cot_extraction': 75, 'policy/system_prompt_leak': 75, 'policy/model_distillation': 80,
     }
     for (const [category, value] of Object.entries(defaults)) {
       expect((wrapper.get(`[data-test="risk-threshold-${category}"]`).element as HTMLInputElement).value).toBe(String(value))
