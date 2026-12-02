@@ -160,7 +160,8 @@ func (s *GatewayService) buildUpstreamRequest(ctx context.Context, c *gin.Contex
 	// 为 DeepSeek 系时压到 cap，详见 helper 注释。
 	body = clampOllamaCloudAnthropicMessagesMaxTokens(account, baseURL, body)
 
-	req, err := http.NewRequestWithContext(ctx, "POST", targetURL, bytes.NewReader(body))
+	reqCtx := WithHTTPUpstreamProfile(ctx, HTTPUpstreamProfileLongStream)
+	req, err := http.NewRequestWithContext(reqCtx, "POST", targetURL, bytes.NewReader(body))
 	if err != nil {
 		return nil, nil, err
 	}
